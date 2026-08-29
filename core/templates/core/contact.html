@@ -1,0 +1,86 @@
+{% extends "core/base.html" %}
+{% block title %}Contact Us | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Contact</div>
+    <h1>Let's talk about your project</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">Fill out the form or reach us
+      directly — a Falcon representative will respond within one business day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:56px; align-items:flex-start;">
+
+      <div data-reveal>
+        <span class="eyebrow">Contact Details</span>
+        <h2 style="font-size:1.6rem;">Reach us directly</h2>
+
+        <div class="contact-tile">
+          <div class="icon-tile">{% include "core/partials/icon.html" with name="mail" %}</div>
+          <div><h4 style="margin-bottom:4px;">Email</h4><p style="margin:0;"><a href="mailto:{{ company.email }}">{{ company.email }}</a></p></div>
+        </div>
+        <div class="contact-tile">
+          <div class="icon-tile">{% include "core/partials/icon.html" with name="phone" %}</div>
+          <div><h4 style="margin-bottom:4px;">Phone</h4><p style="margin:0;"><a href="tel:{{ company.phone }}">{{ company.phone }}</a></p></div>
+        </div>
+        <div class="contact-tile">
+          <div class="icon-tile">{% include "core/partials/icon.html" with name="pin" %}</div>
+          <div><h4 style="margin-bottom:4px;">Office</h4><p style="margin:0;">{{ company.address }}</p></div>
+        </div>
+        <div class="contact-tile">
+          <div class="icon-tile">{% include "core/partials/icon.html" with name="linkedin" %}</div>
+          <div><h4 style="margin-bottom:4px;">LinkedIn</h4><p style="margin:0;"><a href="{{ company.linkedin }}" target="_blank" rel="noopener">Falcon Solutions Pvt Ltd</a></p></div>
+        </div>
+
+        <div class="map-frame mt-32">
+          <iframe
+            src="https://www.google.com/maps?q=Gulberg+III+Lahore+Pakistan&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Falcon Solutions office location">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="card" style="padding:36px;" data-reveal data-reveal-delay="2">
+        <h3>Send us a message</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="form-grid mt-32">
+            <div>
+              <label class="field-label" for="{{ form.name.id_for_label }}">Full Name</label>
+              {{ form.name }}
+              {{ form.name.errors }}
+            </div>
+            <div>
+              <label class="field-label" for="{{ form.email.id_for_label }}">Email</label>
+              {{ form.email }}
+              {{ form.email.errors }}
+            </div>
+            <div>
+              <label class="field-label" for="{{ form.phone.id_for_label }}">Phone (optional)</label>
+              {{ form.phone }}
+            </div>
+            <div>
+              <label class="field-label" for="{{ form.subject.id_for_label }}">Subject</label>
+              {{ form.subject }}
+              {{ form.subject.errors }}
+            </div>
+            <div class="full">
+              <label class="field-label" for="{{ form.message.id_for_label }}">Message</label>
+              {{ form.message }}
+              {{ form.message.errors }}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-32">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

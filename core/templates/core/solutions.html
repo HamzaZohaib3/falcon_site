@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% block title %}Solutions | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Solutions</div>
+    <h1>Products built from real client problems</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">Alongside custom development, Falcon
+      maintains a set of proprietary platforms born from patterns we kept seeing across client work.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% for solution in solutions %}
+    <div class="grid grid-2" style="align-items:center; gap:56px; {% if not forloop.last %}margin-bottom:88px;{% endif %}" data-reveal>
+      <div class="{% cycle '' 'order-2' %}">
+        <span class="eyebrow">Falcon Product</span>
+        <h2>{{ solution.name }}</h2>
+        <p class="lede">{{ solution.tagline }}</p>
+        <p>{{ solution.description }}</p>
+        <ul class="points" style="margin-top:8px;">
+          {% for f in solution.features %}
+          <li style="font-size:1rem; padding:6px 0;">{{ f }}</li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'core:contact' %}" class="btn btn-outline mt-32">Request a Demo {% include "core/partials/icon.html" with name="arrow" %}</a>
+      </div>
+      <div class="card card-notch" style="padding:0; overflow:hidden; min-height:320px; background:linear-gradient(150deg, var(--blue-dark), var(--blue)); display:flex; align-items:center; justify-content:center;">
+        <span style="font-family:var(--font-display); font-size:2.2rem; font-weight:700; color:rgba(255,255,255,.9); letter-spacing:-.02em;">{{ solution.name }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Need something custom instead?</h2>
+        <p>If none of our products fit, we'll build a solution shaped around your exact workflow.</p>
+      </div>
+      <a href="{% url 'core:services' %}" class="btn btn-primary">Explore Custom Development {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

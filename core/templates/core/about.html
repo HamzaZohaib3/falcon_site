@@ -1,0 +1,110 @@
+{% extends "core/base.html" %}
+{% block title %}About Us | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / About Us</div>
+    <h1>Engineers first. Vendors second, if at all.</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75);">Falcon Solutions Private Limited was founded to close the gap between
+      what businesses need from software and what most agencies actually deliver.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:center; gap:64px;">
+      <div data-reveal>
+        <span class="eyebrow">Our Story</span>
+        <h2>Built by engineers who were tired of the alternative</h2>
+        <p>Falcon Solutions Private Limited was started by a small group of engineers and QA leads
+          who had spent years watching good products get delivered late, over budget, and full of
+          bugs that a proper testing process would have caught. We set out to build a company where
+          engineering discipline and client communication are treated as equally important.</p>
+        <p>Today, Falcon works with hospitals, fintech startups, retailers and universities across
+          the region, delivering software that is built to be maintained for years, not just demoed once.</p>
+      </div>
+      <div data-reveal data-reveal-delay="2">
+        <div class="card" style="padding:40px;">
+          <div class="value-row"><span class="index">01</span><div><h3>Founded</h3><p>Started as a three-person engineering studio, now a full-stack delivery partner.</p></div></div>
+          <div class="value-row"><span class="index">02</span><div><h3>Focus</h3><p>Custom software, QA automation, and long-term product partnerships.</p></div></div>
+          <div class="value-row"><span class="index">03</span><div><h3>Reach</h3><p>Clients across healthcare, fintech, retail, education and logistics.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="grid grid-2" style="gap: 28px;">
+      <div class="card" data-reveal>
+        <span class="eyebrow">Mission</span>
+        <h2 style="font-size:1.6rem;">Give every client engineering they can trust</h2>
+        <p>To design and deliver software that solves real operational problems, built with the
+          same rigor whether it's a landing page or a core banking module.</p>
+      </div>
+      <div class="card" data-reveal data-reveal-delay="2">
+        <span class="eyebrow">Vision</span>
+        <h2 style="font-size:1.6rem;">Become the region's most trusted engineering partner</h2>
+        <p>To be the first call for any company that needs software built right the first time —
+          known as much for our QA discipline as for our code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center max-w-680" data-reveal>
+      <span class="eyebrow">Our Values</span>
+      <h2>What guides how we work</h2>
+    </div>
+    <div class="grid grid-4 mt-32">
+      <div class="card" data-reveal data-reveal-delay="1"><h3>Craftsmanship</h3><p>We build software the way we'd want it built for us — clean, documented, and maintainable.</p></div>
+      <div class="card" data-reveal data-reveal-delay="2"><h3>Transparency</h3><p>No black-box delivery. You see sprint boards, demos and blockers as they happen.</p></div>
+      <div class="card" data-reveal data-reveal-delay="3"><h3>Quality First</h3><p>Testing isn't a final gate — it's part of how every feature gets built.</p></div>
+      <div class="card" data-reveal data-reveal-delay="4"><h3>Long-Term Thinking</h3><p>We design for the version of your product that exists in three years, not just launch day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="flex justify-between items-center" style="flex-wrap:wrap; gap:16px;" data-reveal>
+      <div>
+        <span class="eyebrow">Leadership</span>
+        <h2>Meet a few of the people leading Falcon</h2>
+      </div>
+      <a href="{% url 'core:our_team' %}" class="btn btn-outline">View Full Team</a>
+    </div>
+    <div class="grid grid-3 mt-32">
+      {% for member in team %}
+      <div class="card team-card" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="team-avatar">{{ member.name|slice:":1" }}</div>
+        <h3>{{ member.name }}</h3>
+        <div class="role">{{ member.role }}</div>
+        <p>{{ member.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Want to work with us?</h2>
+        <p>Whether it's a project or a role — we'd love to hear from you.</p>
+      </div>
+      <div class="flex gap-12">
+        <a href="{% url 'core:careers' %}" class="btn btn-outline" style="border-color:rgba(255,255,255,.4); color:#fff;">See Careers</a>
+        <a href="{% url 'core:contact' %}" class="btn" style="background:#fff; color:var(--blue);">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

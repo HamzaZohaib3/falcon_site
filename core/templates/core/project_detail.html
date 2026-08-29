@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+{% block title %}{{ project.title }} | Falcon Solutions Portfolio{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <a href="{% url 'core:portfolio' %}">Portfolio</a> / {{ project.title }}</div>
+    <span class="eyebrow" style="color:var(--sky);">{{ project.industry }}</span>
+    <h1>{{ project.title }}</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75);">Client: {{ project.client }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:48px;">
+      <div class="card" data-reveal>
+        <span class="eyebrow">The Problem</span>
+        <p style="font-size:1.05rem; color:var(--ink);">{{ project.problem }}</p>
+      </div>
+      <div class="card" data-reveal data-reveal-delay="2">
+        <span class="eyebrow">Our Solution</span>
+        <p style="font-size:1.05rem; color:var(--ink);">{{ project.solution }}</p>
+      </div>
+    </div>
+
+    <div class="mt-32" data-reveal>
+      <span class="eyebrow">Results</span>
+      <h2 style="font-size:1.6rem;">What changed after launch</h2>
+      <div class="grid grid-3 mt-32">
+        {% for r in project.results %}
+        <div class="card" style="text-align:center;">
+          <p style="font-family:var(--font-display); color:var(--blue); font-size:1.2rem; font-weight:700; margin:0;">{{ r }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Have a similar challenge?</h2>
+        <p>Let's discuss how we'd approach a project like this for your team.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn-primary">Contact Us {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

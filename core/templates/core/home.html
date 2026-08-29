@@ -1,0 +1,155 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Falcon Solutions Private Limited | Custom Software & Digital Engineering{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div data-reveal>
+      <span class="eyebrow">Falcon Solutions Pvt Ltd</span>
+      <h1>Software engineering built to carry your business further.</h1>
+      <p class="lede">We design, build and support custom software, mobile apps and QA automation for
+        companies across healthcare, fintech, retail and education — from first sketch to production scale.</p>
+      <div class="hero-cta">
+        <a href="{% url 'core:contact' %}" class="btn btn-primary">Get Started {% include "core/partials/icon.html" with name="arrow" %}</a>
+        <a href="{% url 'core:portfolio' %}" class="btn btn-outline">View Our Work</a>
+      </div>
+    </div>
+
+    <div data-reveal data-reveal-delay="2">
+      <div class="pennant-frame">
+        <div class="metric"><strong>120+</strong><span>PROJECTS SHIPPED</span></div>
+        <div class="metric"><strong>45+</strong><span>ENGINEERS &amp; QA SPECIALISTS</span></div>
+        <div class="metric"><strong>8</strong><span>INDUSTRIES SERVED</span></div>
+        <div class="metric"><strong>98%</strong><span>CLIENT RETENTION RATE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<span class="flag-divider on-dark" aria-hidden="true" style="margin-top:-2px;"></span>
+
+<section class="section bg-dark" style="padding-top: 24px;">
+  <div class="container">
+    <div class="stat-strip">
+      {% for stat in stats %}
+      <div class="stat" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <strong data-counter="{{ stat.value }}">0</strong>
+        <span>{{ stat.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<span class="flag-divider on-dark flip" aria-hidden="true"></span>
+
+<section class="section">
+  <div class="container">
+    <div class="center max-w-680" data-reveal>
+      <span class="eyebrow">What We Do</span>
+      <h2>Engineering services built around your roadmap</h2>
+      <p class="lede center">From a single feature to a full platform rebuild, our teams plug into your
+        product goals — not the other way around.</p>
+    </div>
+
+    <div class="grid grid-3 mt-32">
+      {% for service in services %}
+      <div class="card service-card" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="icon-tile">{% include "core/partials/icon.html" with name=service.icon %}</div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.summary }}</p>
+        <a href="{% url 'core:service_detail' service.slug %}" class="card-link">Learn more {% include "core/partials/icon.html" with name="arrow" %}</a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="center mt-32" data-reveal>
+      <a href="{% url 'core:services' %}" class="btn btn-outline">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:center; gap:64px;">
+      <div data-reveal>
+        <span class="eyebrow">Why Falcon</span>
+        <h2>A delivery team that treats your product like its own</h2>
+        <div class="value-row">
+          <span class="index">01</span>
+          <div><h3>Senior engineers, not a training ground</h3><p>Every project is staffed with engineers who've shipped production systems before — no learning on your budget.</p></div>
+        </div>
+        <div class="value-row">
+          <span class="index">02</span>
+          <div><h3>QA built into every sprint</h3><p>Automation and manual testing run alongside development, not after it, so releases ship with confidence.</p></div>
+        </div>
+        <div class="value-row">
+          <span class="index">03</span>
+          <div><h3>Transparent, weekly delivery</h3><p>Sprint demos, shared roadmaps and direct access to your engineering lead — always know where things stand.</p></div>
+        </div>
+      </div>
+      <div data-reveal data-reveal-delay="2">
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div style="background:linear-gradient(140deg, var(--blue-dark), var(--blue)); padding:48px; color:#fff;">
+            <span class="eyebrow" style="color:var(--sky);">Client Feedback</span>
+            <p style="color:rgba(255,255,255,.85); font-size:1.1rem; margin-bottom:24px;">"Falcon rebuilt our patient portal in under four months and it hasn't gone down once since launch. They think like a product team, not a vendor."</p>
+            <strong style="color:#fff;">— Regional Hospital Network, Healthcare Partner</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center max-w-680" data-reveal>
+      <span class="eyebrow">Industries</span>
+      <h2>Domain expertise across regulated and fast-moving sectors</h2>
+    </div>
+    <div class="grid grid-4 mt-32">
+      {% for industry in industries %}
+      <div class="card" style="text-align:center;" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="icon-tile" style="margin:0 auto 16px;">{% include "core/partials/icon.html" with name=industry.icon %}</div>
+        <h3 style="font-size:1.05rem;">{{ industry.name }}</h3>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="center mt-32" data-reveal>
+      <a href="{% url 'core:industries' %}" class="btn btn-outline">Explore Industries</a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="center max-w-680" data-reveal>
+      <span class="eyebrow">Our Work</span>
+      <h2>Recent case studies</h2>
+    </div>
+    <div class="grid grid-3 mt-32">
+      {% for project in projects %}
+      <a href="{% url 'core:project_detail' project.slug %}" class="card project-card card-notch" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <span class="tag">{{ project.industry }}</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.solution|truncatewords:18 }}</p>
+        <span class="card-link">Read case study {% include "core/partials/icon.html" with name="arrow" %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Have a project in mind?</h2>
+        <p>Tell us where you're stuck and we'll map out a plan within two business days.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn" style="background:#fff; color:var(--blue);">Contact Us {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

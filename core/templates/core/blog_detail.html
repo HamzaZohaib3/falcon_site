@@ -1,0 +1,43 @@
+{% extends "core/base.html" %}
+{% block title %}{{ post.title }} | Falcon Solutions Blog{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <a href="{% url 'core:blog' %}">Blog</a> / {{ post.title }}</div>
+    <span class="eyebrow" style="color:var(--sky);">{{ post.category }} &middot; {{ post.date }}</span>
+    <h1 style="max-width:760px;">{{ post.title }}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:56px;">
+      <article data-reveal style="max-width:680px;">
+        <p class="lede">{{ post.excerpt }}</p>
+        <p>This article is part of Falcon's ongoing series where our engineering, QA and design teams
+          share what they're learning on real client work. Replace this placeholder body with the full
+          article content — this template pack ships the layout, typography and reading experience,
+          ready for your CMS or long-form copy.</p>
+        <p>Want to discuss this topic with our team directly? Reach out through the contact page and
+          we'll connect you with the specialist who wrote this piece.</p>
+      </article>
+
+      <aside data-reveal data-reveal-delay="2">
+        <div class="card" style="padding:28px;">
+          <h4 style="font-size:.95rem; color:var(--blue-dark); margin-bottom:16px;">More From The Blog</h4>
+          {% for r in related %}
+          <a href="{% url 'core:blog_detail' r.slug %}" style="display:block; padding:12px 0; border-bottom:1px solid var(--line);">
+            <span class="eyebrow" style="margin-bottom:4px;">{{ r.category }}</span>
+            <div style="color:var(--blue-dark); font-weight:600; font-size:.95rem;">{{ r.title }}</div>
+          </a>
+          {% endfor %}
+          <a href="{% url 'core:blog' %}" class="btn btn-outline btn-block" style="margin-top:20px;">View All Posts</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

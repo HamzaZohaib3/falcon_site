@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+{% block title %}Blog & Insights | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Blog</div>
+    <h1>Blog &amp; Insights</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">Notes from our engineering, QA and
+      design teams — plus updates on what's happening at Falcon.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for post in posts %}
+      <a href="{% url 'core:blog_detail' post.slug %}" class="card blog-card" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="meta">
+          <span class="cat">{{ post.category }}</span>
+          <span class="date">{{ post.date }}</span>
+        </div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <span class="card-link">Read article {% include "core/partials/icon.html" with name="arrow" %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Have a technical question?</h2>
+        <p>Our engineering team is happy to talk through your specific challenge.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn-primary">Get In Touch {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

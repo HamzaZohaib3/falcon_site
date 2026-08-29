@@ -1,0 +1,103 @@
+{% extends "core/base.html" %}
+{% block title %}Careers | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Careers</div>
+    <h1>Build your career at Falcon</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">We hire people who care about
+      craftsmanship as much as we do. Explore open roles below.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Open Positions</span>
+    <h2 style="margin-bottom:32px;">{{ jobs|length }} roles open right now</h2>
+
+    {% for job in jobs %}
+    <div class="job-row" data-reveal data-reveal-delay="{{ forloop.counter }}">
+      <div>
+        <h3 style="margin-bottom:6px;">{{ job.title }}</h3>
+        <p style="margin:0;">{{ job.description }}</p>
+        <div class="job-meta">
+          <span>{{ job.department }}</span>
+          <span>{{ job.location }}</span>
+          <span>{{ job.type }}</span>
+        </div>
+      </div>
+      <a href="#apply" class="btn btn-outline btn-sm" onclick="var f=document.getElementById('id_position'); if(f){f.value='{{ job.title }}';}">Apply Now</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section bg-ice" id="apply">
+  <div class="container">
+    <div class="grid grid-2" style="gap:56px;">
+      <div data-reveal>
+        <span class="eyebrow">Application Form</span>
+        <h2>Apply in a few minutes</h2>
+        <p>Fill out the form and attach your resume. Our talent team reviews every application within
+          five business days.</p>
+        <div class="value-row">
+          <span class="index">01</span>
+          <div><h3>We review your application</h3><p>A recruiter checks fit against current and upcoming openings.</p></div>
+        </div>
+        <div class="value-row">
+          <span class="index">02</span>
+          <div><h3>Technical conversation</h3><p>A short call or take-home task relevant to the role.</p></div>
+        </div>
+        <div class="value-row">
+          <span class="index">03</span>
+          <div><h3>Offer &amp; onboarding</h3><p>We move fast once there's a mutual fit.</p></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:36px;" data-reveal data-reveal-delay="2">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="{{ form.full_name.id_for_label }}">Full Name</label>
+              {{ form.full_name }}
+              {{ form.full_name.errors }}
+            </div>
+            <div>
+              <label class="field-label" for="{{ form.email.id_for_label }}">Email</label>
+              {{ form.email }}
+              {{ form.email.errors }}
+            </div>
+            <div>
+              <label class="field-label" for="{{ form.phone.id_for_label }}">Phone</label>
+              {{ form.phone }}
+              {{ form.phone.errors }}
+            </div>
+            <div>
+              <label class="field-label" for="{{ form.position.id_for_label }}">Position</label>
+              {{ form.position }}
+              {{ form.position.errors }}
+            </div>
+            <div class="full">
+              <label class="field-label" for="{{ form.portfolio_link.id_for_label }}">LinkedIn / Portfolio (optional)</label>
+              {{ form.portfolio_link }}
+            </div>
+            <div class="full">
+              <label class="field-label" for="{{ form.cover_note.id_for_label }}">A Few Words About You (optional)</label>
+              {{ form.cover_note }}
+            </div>
+            <div class="full">
+              <label class="field-label" for="{{ form.resume.id_for_label }}">Resume (PDF/DOC)</label>
+              {{ form.resume }}
+              {{ form.resume.errors }}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-32">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

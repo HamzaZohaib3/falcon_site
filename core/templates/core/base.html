@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Falcon Solutions Private Limited{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Falcon Solutions Private Limited — custom software development, QA automation, and digital solutions for healthcare, fintech, e-commerce and education.{% endblock %}">
+<link rel="icon" href="{% static 'core/images/logo.png' %}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="{% url 'core:home' %}" class="brand">
+      <img src="{% static 'core/images/logo.png' %}" alt="Falcon Solutions logo">
+      Falcon Solutions
+    </a>
+
+    <nav class="nav-links">
+      <a href="{% url 'core:home' %}" class="{% if active == 'home' %}active{% endif %}">Home</a>
+      <a href="{% url 'core:about' %}" class="{% if active == 'about' %}active{% endif %}">About Us</a>
+      <a href="{% url 'core:services' %}" class="{% if active == 'services' %}active{% endif %}">Services</a>
+      <a href="{% url 'core:solutions' %}" class="{% if active == 'solutions' %}active{% endif %}">Solutions</a>
+      <a href="{% url 'core:industries' %}" class="{% if active == 'industries' %}active{% endif %}">Industries</a>
+      <a href="{% url 'core:portfolio' %}" class="{% if active == 'portfolio' %}active{% endif %}">Portfolio</a>
+      <a href="{% url 'core:careers' %}" class="{% if active == 'careers' %}active{% endif %}">Careers</a>
+      <a href="{% url 'core:blog' %}" class="{% if active == 'blog' %}active{% endif %}">Blog</a>
+      <a href="{% url 'core:contact' %}" class="{% if active == 'contact' %}active{% endif %}">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  {% if messages %}
+    <div class="container" style="padding-top: 140px;">
+      {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <span class="flag-divider on-dark flip" aria-hidden="true"></span>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="{% url 'core:home' %}" class="brand">
+          <img src="{% static 'core/images/logo.png' %}" alt="Falcon Solutions logo">
+          Falcon Solutions
+        </a>
+        <p>Custom software, QA automation and digital products for ambitious teams across healthcare, fintech, retail and education.</p>
+        <div class="footer-social">
+          <a href="{{ company.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% include "core/partials/icon.html" with name="linkedin" %}</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:about' %}">About Us</a></li>
+          <li><a href="{% url 'core:our_team' %}">Our Team</a></li>
+          <li><a href="{% url 'core:careers' %}">Careers</a></li>
+          <li><a href="{% url 'core:blog' %}">Blog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>What We Do</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'core:services' %}">Services</a></li>
+          <li><a href="{% url 'core:solutions' %}">Solutions</a></li>
+          <li><a href="{% url 'core:industries' %}">Industries</a></li>
+          <li><a href="{% url 'core:portfolio' %}">Portfolio</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Get In Touch</h4>
+        <ul class="footer-links">
+          <li>{{ company.address }}</li>
+          <li><a href="mailto:{{ company.email }}">{{ company.email }}</a></li>
+          <li><a href="tel:{{ company.phone }}">{{ company.phone }}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {% now "Y" %} Falcon Solutions Private Limited. All rights reserved.</span>
+      <span>Designed &amp; built by the Falcon team.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">{% include "core/partials/icon.html" with name="arrow" %}</button>
+
+<script src="{% static 'core/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

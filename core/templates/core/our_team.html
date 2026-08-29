@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+{% block title %}Our Team | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <a href="{% url 'core:about' %}">About Us</a> / Our Team</div>
+    <h1>The people behind Falcon</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">Leadership, engineering, QA and design —
+      the teams that plan, build and ship every Falcon project.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for member in team %}
+      <div class="card team-card" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="team-avatar">{{ member.name|slice:":1" }}</div>
+        <h3>{{ member.name }}</h3>
+        <div class="role">{{ member.role }}</div>
+        <p>{{ member.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Want to join this team?</h2>
+        <p>We're always looking for engineers, QA specialists and designers who care about the details.</p>
+      </div>
+      <a href="{% url 'core:careers' %}" class="btn btn-primary">View Open Roles {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

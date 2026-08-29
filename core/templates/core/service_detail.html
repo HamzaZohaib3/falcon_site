@@ -1,0 +1,59 @@
+{% extends "core/base.html" %}
+{% block title %}{{ service.title }} | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <a href="{% url 'core:services' %}">Services</a> / {{ service.title }}</div>
+    <h1>{{ service.title }}</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">{{ service.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:64px; align-items:flex-start;">
+      <div data-reveal>
+        <span class="eyebrow">Overview</span>
+        <h2 style="font-size:1.7rem;">How we approach it</h2>
+        <p>{{ service.detail }}</p>
+        <div class="mt-32">
+          <h3>What's included</h3>
+          <ul class="points" style="margin-top:16px;">
+            {% for point in service.points %}
+            <li style="font-size:1rem; padding:8px 0;">{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="padding:36px;" data-reveal data-reveal-delay="2">
+        <span class="eyebrow">Get Started</span>
+        <h3>Ready to scope this out?</h3>
+        <p>Tell us about your project and we'll respond with next steps within two business days.</p>
+        <a href="{% url 'core:contact' %}" class="btn btn-primary btn-block">Request a Consultation</a>
+        <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--line);">
+          <h4 style="font-size:.95rem; color:var(--blue-dark); margin-bottom:12px;">Related Services</h4>
+          {% for r in related %}
+          <a href="{% url 'core:service_detail' r.slug %}" class="card-link" style="display:flex; margin-bottom:10px;">{{ r.title }} {% include "core/partials/icon.html" with name="arrow" %}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Let's build something reliable together</h2>
+        <p>Our team will map an approach specific to {{ service.title|lower }} within your timeline and budget.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn" style="background:#fff; color:var(--blue);">Contact Us {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

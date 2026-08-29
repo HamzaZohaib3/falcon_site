@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+{% block title %}Industries | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Industries</div>
+    <h1>Domain knowledge that speeds up delivery</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">Every industry has its own
+      compliance rules, user expectations and edge cases. Here's where Falcon has already done the homework.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for industry in industries %}
+      <div class="card" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="icon-tile">{% include "core/partials/icon.html" with name=industry.icon %}</div>
+        <h3>{{ industry.name }}</h3>
+        <p>{{ industry.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Don't see your industry?</h2>
+        <p>We regularly work outside these six — tell us about your sector and we'll show you relevant experience.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn-primary">Talk To Us {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

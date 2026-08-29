@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% block title %}Portfolio | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Portfolio</div>
+    <h1>Case studies from the field</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">A look at the problems clients brought
+      us, what we built, and what changed after launch.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for project in projects %}
+      <a href="{% url 'core:project_detail' project.slug %}" class="card project-card card-notch" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <span class="tag">{{ project.industry }}</span>
+        <h3>{{ project.title }}</h3>
+        <p><strong style="color:var(--blue-dark);">Client:</strong> {{ project.client }}</p>
+        <p>{{ project.solution|truncatewords:20 }}</p>
+        <div class="results">
+          {% for r in project.results|slice:":2" %}
+          <span>{{ r }}</span>
+          {% endfor %}
+        </div>
+        <span class="card-link">Read full case study {% include "core/partials/icon.html" with name="arrow" %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Want results like these?</h2>
+        <p>Let's talk through your project and what a similar outcome could look like.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn-primary">Start a Conversation {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

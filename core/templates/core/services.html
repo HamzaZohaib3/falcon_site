@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+{% block title %}Services | Falcon Solutions Private Limited{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / Services</div>
+    <h1>End-to-end engineering services</h1>
+    <p class="lede" style="color:rgba(255,255,255,.75); max-width:640px;">From first architecture decision to
+      production monitoring, our teams cover every stage of the software lifecycle.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for service in services %}
+      <div class="card service-card card-notch" data-reveal data-reveal-delay="{{ forloop.counter }}">
+        <div class="icon-tile">{% include "core/partials/icon.html" with name=service.icon %}</div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.summary }}</p>
+        <ul class="points">
+          {% for point in service.points|slice:":2" %}
+          <li>{{ point }}</li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'core:service_detail' service.slug %}" class="card-link">View details {% include "core/partials/icon.html" with name="arrow" %}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section bg-ice">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Not sure which service you need?</h2>
+        <p>Send us a brief and we'll recommend the right approach — no obligation.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn-primary">Talk To Our Team {% include "core/partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
